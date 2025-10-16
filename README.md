@@ -465,8 +465,8 @@ pnpm install
 cp .env.example .env
 # Configure your .env file with required values
 
-# Initialize database
-pnpm db:migrate
+# Initialize database (using Docker)
+docker compose up -d postgres redis
 
 # Deploy contracts (if needed)
 cd contracts && npx hardhat run scripts/deploy.ts --network coreTestnet
@@ -479,13 +479,13 @@ pnpm dev:all
 
 ```bash
 # Build and start all services
-docker-compose up -d
+docker compose up -d
 
 # Check service health
-docker-compose ps
+docker compose ps
 
 # View logs
-docker-compose logs -f api
+docker compose logs -f api
 ```
 
 ## 🔧 Configuration
@@ -804,13 +804,13 @@ pnpm test:e2e
 
 ```bash
 # Build production images
-docker-compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml build
 
 # Deploy to production
-docker-compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml up -d
 
 # Scale services
-docker-compose -f docker-compose.prod.yml scale api=3 monitor=2
+docker compose -f docker-compose.prod.yml scale api=3 monitor=2
 ```
 
 ### Kubernetes Deployment
